@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mental Health Prediction</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #2563eb;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+h3 {
+    color: #0f766e;
+    margin: 25px 0 18px;
+    font-size: 17px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 28px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Prediction output */
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result h3 {
+    border: none;
+    color: #047857;
+    margin: 0 0 12px;
+}
+
+.result h1 {
+    font-size: 38px;
+    color: #0f766e;
+    margin: 10px 0;
+}
+
+.error {
+    display: none;
+    margin-top: 20px;
+    padding: 13px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.note {
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🧠 Mental Health Prediction</h1>
+        <p>Enter your details to predict your mental health score.</p>
+    </div>
+
+    <form id="predictionForm">
+
+        <h3>Personal Information</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Age</label>
+                <input type="number" id="Age" min="10" max="100" required>
+            </div>
+
+            <div class="input-group">
+                <label>Gender</label>
+                <select id="Gender" required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Country</label>
+                <select id="Country" required>
+                    <option value="">Select Country</option>
+                    <option>India</option>
+                    <option>USA</option>
+                    <option>Canada</option>
+                    <option>Australia</option>
+                    <option>UK</option>
+                    <option>Germany</option>
+                    <option>Mexico</option>
+                    <option>Turkey</option>
+                    <option>France</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Academic Level</label>
+                <select id="Academic_Level" required>
+                    <option value="">Select Level</option>
+                    <option>Undergraduate</option>
+                    <option>Graduate</option>
+                    <option>High School</option>
+                </select>
+            </div>
+
+        </div>
+
+        <h3>Social Media Usage</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Most Used Platform</label>
+                <select id="Most_Used_Platform" required>
+                    <option value="">Select Platform</option>
+                    <option>Facebook</option>
+                    <option>LinkedIn</option>
+                    <option>Instagram</option>
+                    <option>Snapchat</option>
+                    <option>Twitter</option>
+                    <option>YouTube</option>
+                    <option>TikTok</option>
+                    <option>LINE</option>
+                    <option>KakaoTalk</option>
+                    <option>VKontakte</option>
+                    <option>WhatsApp</option>
+                    <option>WeChat</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Purpose of Use</label>
+                <select id="Purpose_Of_Use" required>
+                    <option value="">Select Purpose</option>
+                    <option>Networking</option>
+                    <option>Education</option>
+                    <option>Entertainment</option>
+                    <option>News</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Average Daily Usage Hours</label>
+                <input type="number" id="Avg_Daily_Usage_Hours"
+                       min="0" max="24" step="0.1" required>
+            </div>
+
+            <div class="input-group">
+                <label>Daily Unlocks</label>
+                <input type="number" id="Daily_Unlocks"
+                       min="0" step="1" required>
+            </div>
+
+        </div>
+
+        <h3>Lifestyle Information</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Study Hours</label>
+                <input type="number" id="Study_Hours"
+                       min="0" max="24" step="0.1" required>
+            </div>
+
+            <div class="input-group">
+                <label>Physical Activity Hours</label>
+                <input type="number" id="Physical_Activity_Hours"
+                       min="0" max="24" step="0.1" required>
+            </div>
+
+            <div class="input-group">
+                <label>Sleep Hours Per Night</label>
+                <input type="number" id="Sleep_Hours_Per_Night"
+                       min="0" max="24" step="0.1" required>
+            </div>
+
+            <div class="input-group">
+                <label>Stress Level</label>
+                <select id="Stress_Level" required>
+                    <option value="">Select Stress Level</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Very High</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" id="submitBtn">
+            Predict Mental Health Score
+        </button>
+
+    </form>
+
+    <div class="error" id="errorBox"></div>
+
+    <div class="result" id="resultBox">
+        <h3>Prediction Result</h3>
+        <p>Predicted Mental Health Score</p>
+        <h1 id="predictionValue">0.00</h1>
+    </div>
+
+    <p class="note">
+        This application provides a machine-learning prediction
+        for educational purposes. It is not a medical diagnosis.
+    </p>
+
+</div>
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000/predict";
+
+const form = document.getElementById("predictionForm");
+const resultBox = document.getElementById("resultBox");
+const errorBox = document.getElementById("errorBox");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const data = {
+        Age: Number(document.getElementById("Age").value),
+
+        Gender: document.getElementById("Gender").value,
+
+        Country: document.getElementById("Country").value,
+
+        Academic_Level: document.getElementById("Academic_Level").value,
+
+        Most_Used_Platform:
+            document.getElementById("Most_Used_Platform").value,
+
+        Purpose_Of_Use:
+            document.getElementById("Purpose_Of_Use").value,
+
+        Avg_Daily_Usage_Hours:
+            Number(document.getElementById("Avg_Daily_Usage_Hours").value),
+
+        Daily_Unlocks:
+            Number(document.getElementById("Daily_Unlocks").value),
+
+        Study_Hours:
+            Number(document.getElementById("Study_Hours").value),
+
+        Physical_Activity_Hours:
+            Number(document.getElementById("Physical_Activity_Hours").value),
+
+        Sleep_Hours_Per_Night:
+            Number(document.getElementById("Sleep_Hours_Per_Night").value),
+
+        Stress_Level:
+            document.getElementById("Stress_Level").value
+    };
+
+    resultBox.style.display = "none";
+    errorBox.style.display = "none";
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Predicting...";
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                JSON.stringify(result.detail || result)
+            );
+        }
+
+        const score = result.predicted_mental_health_score;
+
+        if (typeof score !== "number" || !Number.isFinite(score)) {
+            throw new Error("Invalid prediction score received from API.");
+        }
+
+        document.getElementById("predictionValue").textContent =
+            score.toFixed(2);
+
+        resultBox.style.display = "block";
+
+        resultBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        errorBox.textContent =
+            "Prediction failed: " + error.message;
+
+        errorBox.style.display = "block";
+
+    }
+
+    finally {
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Predict Mental Health Score";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
